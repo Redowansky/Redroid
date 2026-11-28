@@ -21,6 +21,7 @@ import androidx.compose.material.icons.filled.ColorLens
 import androidx.compose.material.icons.filled.Dns
 import androidx.compose.material.icons.filled.Lan
 import androidx.compose.material.icons.filled.Notifications
+import androidx.compose.material.icons.filled.Palette
 import androidx.compose.material.icons.filled.Screenshot
 import androidx.compose.material.icons.filled.SystemSecurityUpdate
 import androidx.compose.material.icons.filled.SystemSecurityUpdateWarning
@@ -70,6 +71,7 @@ import org.fdroid.settings.SettingsConstants.AutoUpdateValues.OnlyWhenOpenApp
 import org.fdroid.settings.SettingsConstants.AutoUpdateValues.OnlyWifi
 import org.fdroid.settings.SettingsConstants.MirrorChooserValues
 import org.fdroid.settings.SettingsConstants.PREF_DEFAULT_APP_AUTO_UPDATES
+import org.fdroid.settings.SettingsConstants.PREF_DEFAULT_ACCENT_COLOR
 import org.fdroid.settings.SettingsConstants.PREF_DEFAULT_DYNAMIC_COLORS
 import org.fdroid.settings.SettingsConstants.PREF_DEFAULT_MIRROR_CHOOSER
 import org.fdroid.settings.SettingsConstants.PREF_DEFAULT_PREVENT_SCREENSHOTS
@@ -77,6 +79,7 @@ import org.fdroid.settings.SettingsConstants.PREF_DEFAULT_PROXY
 import org.fdroid.settings.SettingsConstants.PREF_DEFAULT_REPO_AUTO_UPDATES
 import org.fdroid.settings.SettingsConstants.PREF_DEFAULT_THEME
 import org.fdroid.settings.SettingsConstants.PREF_KEY_APP_AUTO_UPDATES
+import org.fdroid.settings.SettingsConstants.PREF_KEY_ACCENT_COLOR
 import org.fdroid.settings.SettingsConstants.PREF_KEY_DYNAMIC_COLORS
 import org.fdroid.settings.SettingsConstants.PREF_KEY_MIRROR_CHOOSER
 import org.fdroid.settings.SettingsConstants.PREF_KEY_PREVENT_SCREENSHOTS
@@ -164,6 +167,38 @@ fun Settings(
             },
             summary = { Text(text = stringResource(R.string.pref_dyn_colors_summary)) },
           )
+        // Redroid accent picker: Red is the default; Blue keeps the stock
+        // F-Droid blue. A non-blue accent overrides the dynamic colors.
+        val accentToString =
+          @Composable { value: String ->
+            AnnotatedString(
+              when (value) {
+                "red" -> res.getString(R.string.accent_red)
+                "blue" -> res.getString(R.string.accent_blue)
+                "green" -> res.getString(R.string.accent_green)
+                "orange" -> res.getString(R.string.accent_orange)
+                "purple" -> res.getString(R.string.accent_purple)
+                "teal" -> res.getString(R.string.accent_teal)
+                "pink" -> res.getString(R.string.accent_pink)
+                else -> error("Unknown value: $value")
+              }
+            )
+          }
+        listPreference(
+          key = PREF_KEY_ACCENT_COLOR,
+          values = listOf("red", "blue", "green", "orange", "purple", "teal", "pink"),
+          valueToText = accentToString,
+          defaultValue = PREF_DEFAULT_ACCENT_COLOR,
+          title = { Text(text = stringResource(R.string.pref_accent_title)) },
+          icon = {
+            Icon(
+              imageVector = Icons.Default.Palette,
+              contentDescription = null,
+              modifier = Modifier.semantics { hideFromAccessibility() },
+            )
+          },
+          summary = { Text(text = "${accentToString(it)}") },
+        )
         if (SDK_INT >= 33)
           preference(
             key = "languages",

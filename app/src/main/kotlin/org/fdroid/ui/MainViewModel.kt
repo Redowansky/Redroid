@@ -40,6 +40,7 @@ constructor(
       moleculeScope.launchMolecule(mode = ContextClock) {
         MainPresenter(
           dynamicColorsFlow = settingsManager.dynamicColorFlow,
+          accentColorFlow = settingsManager.accentColorFlow,
           numUpdatesFlow = updatesManager.numUpdates,
           appsWithIssuesFlow = updatesManager.appsWithIssues,
           showOnboardingFlow = onboardingManager.showMainOnboarding,

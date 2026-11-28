@@ -24,6 +24,7 @@ import org.fdroid.settings.SettingsConstants.AutoUpdateValues
 import org.fdroid.settings.SettingsConstants.MirrorChooserValues
 import org.fdroid.settings.SettingsConstants.PREF_DEFAULT_APP_AUTO_UPDATES
 import org.fdroid.settings.SettingsConstants.PREF_DEFAULT_APP_LIST_SORT_ORDER
+import org.fdroid.settings.SettingsConstants.PREF_DEFAULT_ACCENT_COLOR
 import org.fdroid.settings.SettingsConstants.PREF_DEFAULT_DYNAMIC_COLORS
 import org.fdroid.settings.SettingsConstants.PREF_DEFAULT_INSTALL_HISTORY
 import org.fdroid.settings.SettingsConstants.PREF_DEFAULT_LAST_DB_REPAIR_CHECK
@@ -42,6 +43,7 @@ import org.fdroid.settings.SettingsConstants.PREF_DNS_CACHE
 import org.fdroid.settings.SettingsConstants.PREF_DNS_CACHE_DEFAULT
 import org.fdroid.settings.SettingsConstants.PREF_KEY_APP_AUTO_UPDATES
 import org.fdroid.settings.SettingsConstants.PREF_KEY_APP_LIST_SORT_ORDER
+import org.fdroid.settings.SettingsConstants.PREF_KEY_ACCENT_COLOR
 import org.fdroid.settings.SettingsConstants.PREF_KEY_DYNAMIC_COLORS
 import org.fdroid.settings.SettingsConstants.PREF_KEY_IGNORED_APP_ISSUES
 import org.fdroid.settings.SettingsConstants.PREF_KEY_INSTALL_HISTORY
@@ -83,6 +85,10 @@ class SettingsManager @Inject constructor(@param:ApplicationContext private val 
   val dynamicColorFlow: Flow<Boolean> =
     prefsFlow
       .map { it.get<Boolean>(PREF_KEY_DYNAMIC_COLORS) ?: PREF_DEFAULT_DYNAMIC_COLORS }
+      .distinctUntilChanged()
+  val accentColorFlow: Flow<String> =
+    prefsFlow
+      .map { it.get<String>(PREF_KEY_ACCENT_COLOR) ?: PREF_DEFAULT_ACCENT_COLOR }
       .distinctUntilChanged()
   val repoUpdates
     get() =

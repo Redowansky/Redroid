@@ -31,7 +31,7 @@ fun MainContent(
   onNav: (NavKey) -> Unit,
   onBack: () -> Unit,
 ) =
-  FDroidContent(dynamicColors = model.dynamicColors) {
+  FDroidContent(dynamicColors = model.dynamicColors, accentColor = model.accentColor) {
     val listDetailStrategy = rememberListDetailSceneStrategy<NavKey>(directive = directive)
     SharedTransitionLayout {
       HintOverlayContainer {

@@ -17,6 +17,12 @@ object SettingsConstants {
   const val PREF_KEY_DYNAMIC_COLORS = "dynamicColors"
   const val PREF_DEFAULT_DYNAMIC_COLORS = false
 
+  // Redroid accent picker: user-chosen accent color, applied over the
+  // light/dark (or dynamic) base scheme. "blue" means no override, i.e.
+  // the stock F-Droid blue (and dynamic colors when enabled).
+  const val PREF_KEY_ACCENT_COLOR = "accentColor"
+  const val PREF_DEFAULT_ACCENT_COLOR = "red"
+
   enum class AutoUpdateValues(val workerEnabled: Boolean) {
     OnlyWifi(true),
     Always(true),
