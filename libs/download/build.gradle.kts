@@ -13,7 +13,7 @@ kotlin {
 
   jvm()
   android {
-    namespace = "org.fdroid.download"
+    namespace = "bond.redowansky.redroid.download"
     compileSdk = libs.versions.compileSdk.get().toInt()
     minSdk = 21
 

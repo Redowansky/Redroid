@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 
-<org.fdroid.fdroid.nearby.SwapView xmlns:android="http://schemas.android.com/apk/res/android"
+<bond.redowansky.redroid.fdroid.nearby.SwapView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     xmlns:swap="http://schemas.android.com/apk/res-auto"
     swap:toolbarTitle="@string/swap_confirm"
@@ -32,7 +32,7 @@
         android:lines="1" />
     <!-- 60 * 0.56 = 33.6 -->
     <!-- Temporarily making it smaller than 33.6 until we figure out how to
-     prevent line breaks on the hyphen in F-Droid. -->
+     prevent line breaks on the hyphen in Redroid. -->
 
     <TextView
         android:id="@+id/text_description"
@@ -73,4 +73,4 @@
 
     </LinearLayout>
 
-</org.fdroid.fdroid.nearby.SwapView>
+</bond.redowansky.redroid.fdroid.nearby.SwapView>

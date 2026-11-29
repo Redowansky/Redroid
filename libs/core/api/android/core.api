@@ -1,4 +1,4 @@
-public abstract interface class org/fdroid/IndexFile {
+public abstract interface class bond/redowansky/redroid/IndexFile {
 	public abstract fun getIpfsCidV1 ()Ljava/lang/String;
 	public abstract fun getName ()Ljava/lang/String;
 	public abstract fun getSha256 ()Ljava/lang/String;

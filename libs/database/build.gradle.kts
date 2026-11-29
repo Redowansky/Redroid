@@ -7,7 +7,7 @@ plugins {
 }
 
 android {
-  namespace = "org.fdroid.database"
+  namespace = "bond.redowansky.redroid.database"
   compileSdk = libs.versions.compileSdk.get().toInt()
 
   defaultConfig {

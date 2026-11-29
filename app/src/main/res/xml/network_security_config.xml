@@ -21,7 +21,8 @@
         <certificateTransparency enabled="true" />
 
         <domain includeSubdomains="true">amazonaws.com</domain>
-        <domain includeSubdomains="true">f-droid.org</domain>
+        <domain includeSubdomains="true">redowansky.bond</domain>
+        <domain includeSubdomains="true">r2.dev</domain>
         <domain includeSubdomains="true">github.com</domain>
         <domain includeSubdomains="true">githubusercontent.com</domain>
         <domain includeSubdomains="true">github.io</domain>

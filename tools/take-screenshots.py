@@ -12,7 +12,7 @@ script_dir = Path(__file__).parent.resolve()
 screenshots_dir = script_dir.parent / 'screenshots'
 
 shutil.rmtree(screenshots_dir, ignore_errors=True)
-subprocess.run(["adb", "shell", "rm", "-r", "/sdcard/Android/data/org.fdroid.basic.debug/files/screenshots"])
+subprocess.run(["adb", "shell", "rm", "-r", "/sdcard/Android/data/bond.redowansky.redroid.basic.debug/files/screenshots"])
 subprocess.run(["./screenshot-demo-mode.sh", "on"], cwd=script_dir)
 try:
     print("Running connectedAndroidTest to take screenshots...")
@@ -22,7 +22,7 @@ try:
 
     print("Downloading screenshots...")
     subprocess.run(
-        ["adb", "pull", "/sdcard/Android/data/org.fdroid.basic.debug/files/screenshots", script_dir.parent],
+        ["adb", "pull", "/sdcard/Android/data/bond.redowansky.redroid.basic.debug/files/screenshots", script_dir.parent],
         cwd=script_dir.parent, check=True)
 
     print("Running pngquant on screenshots...")

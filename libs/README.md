@@ -29,7 +29,7 @@ Other platforms besides Android have not been tested and might need additional w
 Add this to your `build.gradle` file
 and replace `[version]` with the [latest version](download/index/gradle.properties):
 
-    implementation 'org.fdroid:download:[version]'
+    implementation 'bond.redowansky.redroid:download:[version]'
 
 ## F-Droid multi-platform index library
 
@@ -49,7 +49,7 @@ Other platforms besides Android have not been tested and might need additional w
 Add this to your `build.gradle` file
 and replace `[version]` with the [latest version](libs/index/gradle.properties):
 
-    implementation 'org.fdroid:index:[version]'
+    implementation 'bond.redowansky.redroid:index:[version]'
 
 ## F-Droid Android database library
 
@@ -65,7 +65,7 @@ that persists information.
 Add this to your `build.gradle` file
 and replace `[version]` with the [latest version](libs/database/gradle.properties):
 
-    implementation 'org.fdroid:database:[version]'
+    implementation 'bond.redowansky.redroid:database:[version]'
 
 # Development
 

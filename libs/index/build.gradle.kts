@@ -14,7 +14,7 @@ kotlin {
 
   jvm()
   android {
-    namespace = "org.fdroid.index"
+    namespace = "bond.redowansky.redroid.index"
     compileSdk = libs.versions.compileSdk.get().toInt()
     minSdk = 21
 

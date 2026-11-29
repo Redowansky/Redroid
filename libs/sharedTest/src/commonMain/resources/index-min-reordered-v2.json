@@ -1,6 +1,6 @@
 {
   "packages": {
-    "org.fdroid.min1": {
+    "bond.redowansky.redroid.min1": {
       "versions": {
         "824a109b2352138c3699760e1683385d0ed50ce526fc7982f8d65757743374bf": {
           "added": 0,
@@ -9,7 +9,7 @@
             "versionCode": 1
           },
           "file": {
-            "name": "/org.fdroid.min1_23.apk",
+            "name": "/bond.redowansky.redroid.min1_23.apk",
             "sha256": "824a109b2352138c3699760e1683385d0ed50ce526fc7982f8d65757743374bf",
             "size": 1337
           }

@@ -24,7 +24,7 @@ import android.util.Log;
 
 import androidx.annotation.Nullable;
 
-import org.fdroid.BuildConfig;
+import bond.redowansky.redroid.BuildConfig;
 
 import java.io.BufferedReader;
 import java.io.FileReader;

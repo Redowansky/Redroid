@@ -7,7 +7,7 @@ plugins {
 kotlin {
   jvm()
   android {
-    namespace = "org.fdroid.test"
+    namespace = "bond.redowansky.redroid.test"
     compileSdk = libs.versions.compileSdk.get().toInt()
     minSdk = 21
     compilerOptions { jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17 }

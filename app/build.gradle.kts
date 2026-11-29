@@ -12,17 +12,17 @@ plugins {
 }
 
 android {
-  namespace = "org.fdroid"
+  namespace = "bond.redowansky.redroid"
   compileSdk = libs.versions.compileSdk.get().toInt()
 
   defaultConfig {
-    applicationId = "org.fdroid"
+    applicationId = "bond.redowansky.redroid"
     minSdk = 24
     targetSdk = 37
-    versionCode = 2000053
-    versionName = "2.0.3"
+    versionCode = 1000000
+    versionName = "1.0.0"
 
-    testInstrumentationRunner = "org.fdroid.HiltTestRunner"
+    testInstrumentationRunner = "bond.redowansky.redroid.HiltTestRunner"
   }
 
   // filter out incomplete translations from stable releases (which end in 50+)
@@ -36,7 +36,7 @@ android {
   }
 
   buildTypes {
-    all { buildConfigField("String", "ACRA_REPORT_EMAIL", "\"reports@f-droid.org\"") }
+    all { buildConfigField("String", "ACRA_REPORT_EMAIL", "\"pepper@redowansky.bond\"") }
     getByName("release") {
       isMinifyEnabled = true
       isShrinkResources = true
@@ -52,11 +52,10 @@ android {
   productFlavors {
     create("basic") {
       dimension = "variant"
-      applicationIdSuffix = ".basic"
     }
     create("full") {
       dimension = "variant"
-      applicationIdSuffix = ".fdroid"
+      applicationIdSuffix = ".full"
     }
     create("default") { dimension = "release" }
     create("nightly") {

@@ -1,19 +1,33 @@
-# F-Droid Client
+# Redroid
 
-[![build status](https://gitlab.com/fdroid/fdroidclient/badges/master/pipeline.svg)](https://gitlab.com/fdroid/fdroidclient/-/jobs)
-[![Translation status](https://hosted.weblate.org/widgets/f-droid/-/svg-badge.svg)](https://hosted.weblate.org/engage/f-droid/)
+[![Build](https://github.com/Redowansky/Redroid/actions/workflows/build.yml/badge.svg)](https://github.com/Redowansky/Redroid/actions/workflows/build.yml)
 
-Client for [F-Droid](https://f-droid.org), the Free Software repository system
-for Android.
+**Redroid is Redowan's own app store.** It lists the apps he builds —
+Redowansky Library, Wansky, DrivePool, LockShield, AudioBridge, Glymps and
+more — all from his own repository, with updates in one place.
 
-## Building with Gradle
-
-    ./gradlew assembleRelease
+It is a fork of the [F-Droid client](https://gitlab.com/fdroid/fdroidclient)
+2.0.3, rebranded and pointed at Redroid's own repo instead of F-Droid's.
+Everything the F-Droid client does, Redroid does — Discover, Search, My apps,
+updates — plus a Settings accent picker (Red, Blue, Green, Orange, Purple,
+Teal, Pink) so you can change the app's look whenever you like.
 
 ## Direct download
 
-You can [download the application](https://f-droid.org/F-Droid.apk) directly
-from our site or [browse it in the repo](https://f-droid.org/app/org.fdroid.fdroid).
+Every push to `main` builds a debug APK in
+[GitHub Actions](https://github.com/Redowansky/Redroid/actions/workflows/build.yml)
+— open the latest run and download the `redroid-basic-debug` artifact.
+
+## Building with Gradle
+
+    ./gradlew assembleBasicDefaultDebug
+
+## The store repo
+
+Redroid's default (and only) repository is the Redroid repo, which lists
+Redowan's apps. The stock F-Droid and F-Droid Archive repos are not included.
+Repo files live in the `repo` setup next to this project; the index is built
+with `fdroidserver`.
 
 ## Coding style
 
@@ -29,39 +43,15 @@ to make using F-Droid technology in your own projects as easy as possible.
 
 [More information about libraries](libs/README.md)
 
-## Contributing
-
-See our [Contributing doc](CONTRIBUTING.md) for information on how to report
-issues, translate the app into your language or help with development.
-
-## IRC
-
-We are on `#fdroid` and `#fdroid-dev` on OFTC. We hold weekly dev meetings
-on `#fdroid-dev` on Thursdays at 11:30h UTC, which usually last half an hour.
-
-## FAQ
-
-* Why does F-Droid require "Unknown Sources" to install apps by default?
-
-Because a regular Android app cannot act as a package manager on its
-own. To do so, it would require system privileges (see below), similar
-to what Google Play does.
-
-* Can I avoid enabling "Unknown Sources" by installing F-Droid as a
-  privileged system app?
-
-This used to be the case, but no longer is. Now the [Privileged
-Extension](https://gitlab.com/fdroid/privileged-extension) is the one that should be placed in
-the system. It can be bundled with a ROM or installed via a zip.
-
 ## License
 
-This program is Free Software: You can use, study share and improve it at your
+This program is Free Software: You can use, study, share and improve it at your
 will. Specifically you can redistribute and/or modify it under the terms of the
 [GNU General Public License](https://www.gnu.org/licenses/gpl.html) as
 published by the Free Software Foundation, either version 3 of the License, or
 (at your option) any later version.
 
+Redroid is a fork of the F-Droid client, which is also GPL-3.0-or-later.
 Some icons are made by [Picol](http://www.flaticon.com/authors/picol),
 [Icomoon](http://www.flaticon.com/authors/icomoon) or
 [Dave Gandy](http://www.flaticon.com/authors/dave-gandy) from
@@ -72,11 +62,3 @@ Other icons are from the
 [Material Design Icon set](https://github.com/google/material-design-icons)
 released under an
 [Attribution 4.0 International license](https://creativecommons.org/licenses/by/4.0/).
-
-
-## Translation
-
-Everything can be translated.  See
-[Translation and Localization](https://f-droid.org/docs/Translation_and_Localization)
-for more info.
-[![translation status](https://hosted.weblate.org/widgets/f-droid/-/f-droid/multi-auto.svg)](https://hosted.weblate.org/engage/f-droid/?utm_source=widget)

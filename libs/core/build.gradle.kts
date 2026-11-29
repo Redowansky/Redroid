@@ -13,7 +13,7 @@ kotlin {
 
   jvm()
   android {
-    namespace = "org.fdroid.core"
+    namespace = "bond.redowansky.redroid.core"
     compileSdk = libs.versions.compileSdk.get().toInt()
     minSdk = 21
     withHostTestBuilder {}.configure {}

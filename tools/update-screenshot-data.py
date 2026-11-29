@@ -22,7 +22,7 @@ def main():
     discover_items(metadata_tuples)
     categories(index)
     my_apps(metadata_tuples)
-    package_name = "org.fdroid.basic"
+    package_name = "bond.redowansky.redroid.basic"
     app_details(package_name, packages[package_name]["metadata"])
 
     # Format files according to official coding style
@@ -59,12 +59,12 @@ def discover_items(metadata_tuples):
                  package_name not in already_added]
     apps_last_updated = remaining[:6]
 
-    with open('app/src/androidTest/java/org/fdroid/ui/screenshots/DiscoverItems.kt', "w") as f:
-        f.write("""package org.fdroid.ui.screenshots
+    with open('app/src/androidTest/java/bond/redowansky/redroid/ui/screenshots/DiscoverItems.kt', "w") as f:
+        f.write("""package bond.redowansky.redroid.ui.screenshots
 
 import androidx.core.os.LocaleListCompat
-import org.fdroid.LocaleChooser.getBestLocale
-import org.fdroid.ui.discover.AppDiscoverItem
+import bond.redowansky.redroid.LocaleChooser.getBestLocale
+import bond.redowansky.redroid.ui.discover.AppDiscoverItem
 
 """)
         f.write(generate_discover_items("getNewApps", apps_new))
@@ -101,12 +101,12 @@ def generate_discover_items(function_name, pkg_list):
 
 
 def categories(index):
-    with open('app/src/androidTest/java/org/fdroid/ui/screenshots/CategoryItems.kt', "w") as f:
-        f.write("""package org.fdroid.ui.screenshots
+    with open('app/src/androidTest/java/bond/redowansky/redroid/ui/screenshots/CategoryItems.kt', "w") as f:
+        f.write("""package bond.redowansky.redroid.ui.screenshots
 
 import androidx.core.os.LocaleListCompat
-import org.fdroid.LocaleChooser.getBestLocale
-import org.fdroid.ui.categories.CategoryItem
+import bond.redowansky.redroid.LocaleChooser.getBestLocale
+import bond.redowansky.redroid.ui.categories.CategoryItem
 
 """)
         f.write(generate_categories(index))
@@ -130,14 +130,14 @@ def generate_categories(index):
 
 
 def my_apps(pkg_list):
-    with open('app/src/androidTest/java/org/fdroid/ui/screenshots/MyAppsItems.kt', "w") as f:
-        f.write("""package org.fdroid.ui.screenshots
+    with open('app/src/androidTest/java/bond/redowansky/redroid/ui/screenshots/MyAppsItems.kt', "w") as f:
+        f.write("""package bond.redowansky.redroid.ui.screenshots
 
 import androidx.core.os.LocaleListCompat
-import org.fdroid.LocaleChooser.getBestLocale
-import org.fdroid.ui.apps.AppUpdateItem
-import org.fdroid.ui.apps.InstalledAppItem
-import org.fdroid.ui.utils.getPreviewVersion
+import bond.redowansky.redroid.LocaleChooser.getBestLocale
+import bond.redowansky.redroid.ui.apps.AppUpdateItem
+import bond.redowansky.redroid.ui.apps.InstalledAppItem
+import bond.redowansky.redroid.ui.utils.getPreviewVersion
 
 fun getUpdates(localeList: LocaleListCompat) =
   listOf(
@@ -229,10 +229,10 @@ def generate_installed_app_items(pkg_list):
 
 
 def app_details(package_name: str, metadata: dict):
-    with open('app/src/androidTest/java/org/fdroid/ui/screenshots/DetailsItem.kt', "w") as f:
-        f.write("""package org.fdroid.ui.screenshots
+    with open('app/src/androidTest/java/bond/redowansky/redroid/ui/screenshots/DetailsItem.kt', "w") as f:
+        f.write("""package bond.redowansky.redroid.ui.screenshots
 
-import org.fdroid.database.AppMetadata
+import bond.redowansky.redroid.database.AppMetadata
 """)
         f.write(generate_app_metadata(package_name, metadata))
 

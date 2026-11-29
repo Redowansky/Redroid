@@ -16,16 +16,16 @@
   "apps": [
     {
       "license": "",
-      "packageName": "org.fdroid.min1"
+      "packageName": "bond.redowansky.redroid.min1"
     }
   ],
   "packages": {
-    "org.fdroid.min1": [
+    "bond.redowansky.redroid.min1": [
       {
-        "apkName": "org.fdroid.min1_23.apk",
+        "apkName": "bond.redowansky.redroid.min1_23.apk",
         "hash": "824a109b2352138c3699760e1683385d0ed50ce526fc7982f8d65757743374bf",
         "hashType": "sha256",
-        "packageName": "org.fdroid.min1",
+        "packageName": "bond.redowansky.redroid.min1",
         "size": 1337,
         "versionName": "0"
       }
