@@ -6,6 +6,10 @@ on:
   pull_request:
     branches: [main]
 
+# Needed so the release step can create/update releases with GITHUB_TOKEN.
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -23,3 +27,16 @@ jobs:
         with:
           name: redroid-basic-debug
           path: app/build/outputs/apk/basicDefault/debug/*.apk
+      # Auto-release: every push to main refreshes the v1.0.0 release
+      # with the freshly built APK. Bump tag_name when the version bumps.
+      - name: Publish v1.0.0 release
+        if: github.event_name == 'push'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.0
+          name: Redroid v1.0.0
+          body: |
+            Redroid 1.0.0 — your own app store for Redowansky apps.
+            Built from the latest `main`. Install the APK below.
+          files: app/build/outputs/apk/basicDefault/debug/*.apk
+          fail_on_unmatched_files: true
